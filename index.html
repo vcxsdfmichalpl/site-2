@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMES WORLD ONLINE SP Z O O | Retail, Software & Electronics</title>
+    <meta name="description" content="Leading omni-channel retailer and software publisher in Warszawa, Poland. Specializing in electronics, used merchandise, and digital publishing.">
+    <style>
+        /* DESIGN SYSTEM: SLEEK OMNI-CHANNEL TECH */
+        :root {
+            --bg-base: #0f172a;        /* Slate 900 */
+            --bg-surface: #1e293b;     /* Slate 800 */
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            
+            --accent-primary: #8b5cf6; /* Violet 500 */
+            --accent-secondary: #0ea5e9; /* Sky 500 */
+            --gradient-glow: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            
+            --text-main: #f8fafc;      /* Slate 50 */
+            --text-muted: #94a3b8;     /* Slate 400 */
+            --border-color: rgba(255, 255, 255, 0.1);
+            
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20vh; left: -10vw;
+            width: 60vw; height: 60vh;
+            background: var(--accent-primary);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20vh; right: -10vw;
+            width: 60vw; height: 60vh;
+            background: var(--accent-secondary);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 24px; height: 24px;
+            background: var(--gradient-glow);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 5% 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pill-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .text-gradient {
+            background: var(--gradient-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .btn-gradient {
+            display: inline-block;
+            background: var(--gradient-glow);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.4);
+        }
+
+        /* --- BUSINESS DIVISIONS --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-secondary);
+        }
+
+        .card-icon {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--accent-secondary);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- E-COMMERCE APP PROMO (CRITICAL FOR GOOGLE PLAY) --- */
+        .app-section {
+            background: rgba(30, 41, 59, 0.4);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 100px 5%;
+            margin: 60px 0;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .app-list li::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-secondary);
+        }
+
+        /* CSS App Mockup */
+        .device-mockup {
+            width: 100%;
+            max-width: 320px;
+            height: 620px;
+            margin: 0 auto;
+            background: #0f172a;
+            border-radius: 40px;
+            border: 8px solid #334155;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .device-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 25px;
+            background: #334155;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+
+        .ui-screen {
+            padding: 50px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ui-header {
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .ui-card {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        .ui-img-placeholder {
+            height: 100px;
+            background: var(--gradient-glow);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--text-main);
+            color: var(--bg-base);
+            text-align: center;
+            padding: 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* --- VERIFICATION REGISTRY (D&B MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 50px;
+        }
+
+        .data-row {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-secondary);
+            margin-bottom: 5px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 16px;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020617;
+            border-top: 1px solid var(--border-color);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--accent-secondary); }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 992px) {
+            .app-container, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            GAMES WORLD ONLINE
+        </div>
+        <div class="nav-links">
+            <a href="#retail">Retail Divisions</a>
+            <a href="#app">E-Commerce App</a>
+            <a href="#registry">Corporate Data</a>
+        </div>
+    </nav>
+
+    <header>
+        <div>
+            <div class="pill-badge">Software Publishers & Retail Trade</div>
+            <h1>The Nexus of Physical Retail<br>and <span class="text-gradient">Digital Publishing</span>.</h1>
+            <p class="hero-desc">GAMES WORLD ONLINE SP Z O O bridges the gap between hardware, software, and consumers. Operating as a premier multi-sector retailer and software publisher in Warsaw, Poland.</p>
+            <a href="#app" class="btn-gradient">Explore Mobile Platform</a>
+        </div>
+    </header>
+
+    <section id="retail" class="section">
+        <h2 class="section-title">Omni-Channel Operations</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>Software Publishers</h3>
+                <p>Developing, licensing, and publishing digital software solutions and entertainment media for consumer and B2B markets.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎮</div>
+                <h3>Hobby & Electronics Retail</h3>
+                <p>Operating physical and digital storefronts categorized under Sporting Goods, Hobby, Musical Instrument Retailers, and Electronics & Appliance Retailers.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔧</div>
+                <h3>Repair & Refurbishment</h3>
+                <p>Providing expert Electronic and Precision Equipment Repair and Maintenance, alongside dedicated operations as Used Merchandise Retailers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="app-section">
+        <div class="app-container">
+            <div>
+                <div class="pill-badge" style="border-color: var(--accent-secondary); color: var(--accent-secondary);">Google Play Developer</div>
+                <h2 style="font-size: 3rem; margin-bottom: 20px; line-height: 1.1;">GWO Marketplace App</h2>
+                <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px;">
+                    To unify our diverse retail offerings and software publishing catalog, <strong>GAMES WORLD ONLINE SP Z O O maintains a dedicated mobile application.</strong>
+                </p>
+                <p style="font-size: 1.1rem; color: var(--text-muted);">
+                    The GWO Marketplace app allows customers to purchase digital software licenses, browse physical inventory (including used merchandise), and schedule electronic repairs directly from their devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Digital Software & Game License Distribution.</li>
+                    <li>E-Commerce store for Electronics & Hobby Goods.</li>
+                    <li>Trade-In Portal for Used Merchandise.</li>
+                    <li>Repair Tracker: Monitor the status of your equipment service.</li>
+                </ul>
+            </div>
+            
+            <div class="device-mockup">
+                <div class="device-notch"></div>
+                <div class="ui-screen">
+                    <div class="ui-header">GWO STORE</div>
+                    
+                    <div class="ui-card">
+                        <div class="ui-img-placeholder"></div>
+                        <div style="font-weight: bold; font-size: 0.95rem;">Digital Software License</div>
+                        <div style="color: var(--accent-secondary); font-size: 0.85rem; margin-top: 5px;">Publisher Direct</div>
+                    </div>
+
+                    <div class="ui-card" style="margin-top: 5px;">
+                        <div style="font-weight: bold; font-size: 0.95rem;">Repair Ticket #892</div>
+                        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Status: Diagnostics Complete</div>
+                    </div>
+
+                    <div class="ui-btn">Access Account</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registry" class="section">
+        <h2 class="section-title">Corporate Verification</h2>
+        <div class="registry-grid">
+            
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">GAMES WORLD ONLINE SP Z O O</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">Rydel Barbara Aniela</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification</span>
+                    <span class="data-value" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+                        • Software Publishers<br>
+                        • Sporting Goods, Hobby, and Musical Instrument Retailers<br>
+                        • Used Merchandise Retailers<br>
+                        • Electronic and Precision Equipment Repair and Maintenance<br>
+                        • Electronics and Appliance Retailers<br>
+                        • Lessors of Real Estate
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        Ul. Szeligowska 2b Warszawa, mazowieckie<br>
+                        01-319 Poland
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Support Email</span>
+                    <span class="data-value" style="color: var(--accent-secondary);">info@gamesworldonline.cloud</span>
+                </div>
+            </div>
+
+            <div>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px;">For wholesale inquiries, technical support regarding the GWO App, or electronic repair scheduling, please submit a request.</p>
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Full Name / Customer ID" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea placeholder="Describe your inquiry or support issue..." rows="5" required></textarea>
+                    <button type="submit" class="btn-gradient" style="width: 100%;">Submit Inquiry</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon"></div>
+                    GAMES WORLD ONLINE
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Bridging physical retail and digital software publishing across Poland and the EU.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>App Developer Policies</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Profile</a></li>
+                    <li><a href="#">Report App Bug</a></li>
+                    <li><a href="#" style="color: var(--text-main); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Terms of Use (E-Commerce)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Used Merchandise Return Policy</a></li>
+                    <li><a href="#">Electronic Repair Warranty</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 GAMES WORLD ONLINE SP Z O O. Registered in Poland. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
